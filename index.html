@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#141817">
+  <title>Контур · Детейлинг-студия</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script defer src="./studio.js"></script>
+</head>
+<body class="grid place-items-center font-sans antialiased">
+  <main id="stage" data-view="overview" aria-label="Контур — интерактивный бокс">
+    <div id="wide-focus">
+      <div class="wide-clip">
+        <img id="wide" src="./assets/workshop-portrait.png" width="941" height="1672" alt="Два мастера работают с зелёным Porsche в боксе.">
+      </div>
+    </div>
+    <header class="intro masthead flex items-center justify-between">
+      <span class="brand">Контур</span>
+      <span class="specialty">Детейлинг-студия</span>
+    </header>
+    <div class="scene">
+      <h1 class="intro heading">Внутри бокса</h1>
+      <div class="wide-frame">
+        <button class="hotspot hotspot--polishing" data-service="polishing" type="button" aria-controls="detail">
+          <span class="dot" aria-hidden="true"></span><span class="tag">Полировка</span>
+        </button>
+        <button class="hotspot hotspot--wrap" data-service="wrap" type="button" aria-controls="detail">
+          <span class="dot" aria-hidden="true"></span><span class="tag">Оклейка</span>
+        </button>
+        <button class="hotspot hotspot--headlight" data-service="headlight" type="button" aria-controls="detail">
+          <span class="dot" aria-hidden="true"></span><span class="tag">Фары</span>
+        </button>
+        <button class="hotspot hotspot--interior" data-service="interior" type="button" aria-controls="detail">
+          <span class="dot" aria-hidden="true"></span><span class="tag">В салон</span>
+        </button>
+      </div>
+      <p class="intro hint">Нажмите на метку, чтобы увидеть работу мастера крупным планом.</p>
+    </div>
+    <section id="detail" aria-labelledby="service" inert>
+      <div id="close-frame">
+        <img id="wrap-photo" class="close-photo" src="./assets/fender.png" width="937" height="1678" decoding="async" alt="Мастер разглаживает плёнку оранжевым ракелем и натягивает её над задней аркой.">
+        <img id="polishing-photo" class="close-photo" src="./assets/polishing.png" width="941" height="1672" decoding="async" loading="eager" alt="Мастер держит полировальную машинку обеими руками. Жёлтый круг касается переднего крыла Porsche." hidden>
+        <img id="headlight-photo" class="close-photo" src="./assets/headlight.png" width="941" height="1672" decoding="async" loading="eager" alt="Передняя левая фара зелёного Porsche крупным планом." hidden>
+        <img id="interior-photo" class="close-photo" src="./assets/interior.png" width="941" height="1672" decoding="async" loading="eager" alt="В салоне Porsche видны торпедо и водительское сиденье. За пассажирским окном стоят детейлинговые тележки." hidden>
+      </div>
+      <button id="cleaning-point" class="hotspot" type="button" aria-controls="service-card" aria-expanded="false" hidden>
+        <span class="dot" aria-hidden="true"></span><span class="tag">Химчистка</span>
+      </button>
+      <button id="leather-point" class="hotspot" type="button" aria-controls="leather-card" aria-expanded="false" hidden>
+        <span class="dot" aria-hidden="true"></span><span class="tag">Восстановление кожи</span>
+      </button>
+      <div id="service-card" class="card">
+        <button id="close-cleaning" type="button" aria-label="Закрыть" hidden>×</button>
+        <h2 id="service">Оклейка плёнкой</h2>
+        <p class="price">от 35 000 ₽</p>
+        <div class="actions grid">
+          <a data-contact="telegram" class="action primary" role="link" aria-disabled="true">Написать в Telegram</a>
+          <a data-contact="phone" class="action secondary" role="link" aria-disabled="true">Позвонить</a>
+        </div>
+        <p class="contact-note" data-contact-note>Демо · контакты студии не подключены</p>
+      </div>
+      <section id="leather-card" class="card calculator" aria-labelledby="leather-title" hidden>
+        <button id="close-leather" type="button" aria-label="Закрыть калькулятор">×</button>
+        <h2 id="leather-title">Восстановление кожи</h2>
+        <p class="calculator-total">Итого <output id="leather-total" aria-live="polite">0 ₽</output></p>
+        <ul id="leather-options" aria-label="Услуги и количество"></ul>
+        <div class="calculator-contacts">
+          <div class="actions grid">
+            <a data-contact="telegram" class="action primary" role="link" aria-disabled="true">Написать в Telegram</a>
+            <a data-contact="phone" class="action secondary" role="link" aria-disabled="true">Позвонить</a>
+          </div>
+          <p class="contact-note" data-contact-note>Демо · контакты студии не подключены</p>
+        </div>
+      </section>
+    </section>
+    <button id="back" type="button" hidden><span aria-hidden="true">←</span> Назад</button>
+    <p id="notice" role="status"></p>
+  </main>
+</body>
+</html>
